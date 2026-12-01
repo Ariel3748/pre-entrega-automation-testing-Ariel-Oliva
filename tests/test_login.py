@@ -13,7 +13,7 @@ def test_login(driver, data):
     login_pagina = LoginPagina(driver) 
     login_pagina.iniciar_sesion(data["user"],data["password"])
     
-    es_valido = data["isValid"].strip().lower() == "true"
+    es_valido = data["isValid"].strip().lower() == "True"
     if es_valido:
         assert driver.current_url == "https://www.saucedemo.com/inventory.html"
         assert login_pagina.obtener_titulo().text == "Swag Labs"

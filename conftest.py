@@ -3,6 +3,11 @@ from selenium import webdriver
 ##Para correr el programa usar python -m pytest
 WEB = "https://www.saucedemo.com"
 
+import pytest_html
+import pathlib
+import base64
+
+
 @pytest.fixture
 def driver():
     driver = webdriver.Chrome()
@@ -11,4 +16,16 @@ def driver():
     
     driver.quit()
     
+@pytest.hookimpl(hookwrapper=True)    
+def pytest_runtest_makereport(item, call):
+    outcome = yield
+    report = outcome.get_result()
     
+    if report.when == "call" and report.failed:
+        driver = item.funcargs.get("driver")
+        
+        carpeta = pathlib.Path("reports/secreenshots")
+        carpeta.mkdir(parents=True,exist_ok=True)
+        archivo = carpeta / f"{item.name}.png"
+        driver.save_screenshot(str(archivo))
+        
