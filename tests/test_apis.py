@@ -2,6 +2,7 @@ import os
 from dotenv import load_dotenv
 load_dotenv()
 import requests
+import pytest_check as pyck
 
 api_key = os.getenv("API_KEY")
 url = "https://reqres.in/api/users/2"
@@ -25,14 +26,14 @@ def test_obtener_usuario_2():
     assert isinstance(data,dict)#Que sea diccionario
     assert "data" in data
     assert isinstance(data["data"],dict)
-    assert {"id", "email", "first_name", "last_name"} <= data["data"].keys()
+    pyck.is_true({"id", "email", "first_name", "last_name"} <= data["data"].keys())
     
     #4Datos
-    assert data["data"]["id"] == 2
-    assert data["data"]["email"] == "janet.weaver@reqres.in"
+    pyck.equal(data["data"]["id"],2) 
+    pyck.equal(data["data"]["email"],"janet.weaver@reqres.in")  
     
     #5 Tiempo
-    assert response.elapsed.total_seconds() < 2
+    pyck.less(response.elapsed.total_seconds(),2) 
     
 def test_crear_usuario():
     usuario = {
@@ -50,12 +51,12 @@ def test_crear_usuario():
     assert isinstance(data,dict)#Que sea diccionario
 
 
-    assert {"id", "email", "first_name", "last_name","job"} <= data.keys()
+    pyck.is_true({"id", "email", "first_name", "last_name","job"} <= data.keys())
     
-    assert data["email"] == usuario["email"]
-    assert data["first_name"] == usuario["first_name"]
-    assert data["last_name"] == usuario["last_name"]
-    assert data["job"] == usuario["job"]
+    pyck.equal(data["email"], usuario["email"]) 
+    pyck.equal(data["first_name"] , usuario["first_name"]) 
+    pyck.equal(data["last_name"],usuario["last_name"]) 
+    pyck.equal(data["job"] ,usuario["job"]) 
     
     
     

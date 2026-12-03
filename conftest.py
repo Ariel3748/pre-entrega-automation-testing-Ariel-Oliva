@@ -1,6 +1,7 @@
 import pytest   
 from selenium import webdriver
 ##Para correr el programa usar python -m pytest
+##Para el reRun -v --reruns 2(intentos adicionales) --reruns --delay 10 (segs de delay entre prueba y prueba)
 WEB = "https://www.saucedemo.com"
 
 import pytest_html
@@ -34,3 +35,8 @@ def pytest_runtest_makereport(item, call):
         
         report.extras = [pytest_html.extras.png(imagen, name="Screenshot")]
         
+        
+        
+##Agregar mas metodos para las API
+##Agregar mas comentarios del logger
+##Verificar README

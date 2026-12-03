@@ -8,7 +8,7 @@ from utils.logger import logger
     
 WEB = "https://www.saucedemo.com"
 
-        
+##@pytest.mark.flaky(reruns=2,delay=5)       
 @pytest.mark.parametrize("data",reader_users_csv())
 def test_login(driver, data):
     logger.info(f'Iniciando prueba con {data["user"],data["password"]}')
