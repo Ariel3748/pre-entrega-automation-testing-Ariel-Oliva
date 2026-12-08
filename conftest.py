@@ -40,6 +40,5 @@ def pytest_runtest_makereport(item, call):
         
         
         
-##Agregar mas metodos para las API
-##Agregar mas comentarios del logger
-##Verificar README
+##Agregar DELETE de la API
+##Modificar el README
