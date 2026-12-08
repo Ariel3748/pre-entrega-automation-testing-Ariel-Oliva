@@ -1,0 +1,6 @@
+pytest==9.1.1
+pytest-html=4.2.0
+pytest-check=3.1.0
+selenium==4.50.0
+python-dotenv==1.2.4
+requests==2.32.3
